@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from decimal import ROUND_CEILING, Decimal
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -34,9 +35,9 @@ CHIP = 74
 HISTORY = Path(f"data/03_derived/chip_histories_enriched/Alisson{CHIP}_history.parquet")
 OUTDIR = Path(f"figs/Encap{CHIP}/IVg/CNP_overlay")
 
-# Legend font: 4 pt larger than the "small" relative size, resolved against the
+# Legend font: 6 pt larger than the "small" relative size, resolved against the
 # active theme's base font size so it stays correct regardless of theme.
-LEGEND_FONTSIZE_BUMP = 4.0
+LEGEND_FONTSIZE_BUMP = 6.0
 
 
 def _legend_fontsize(relative: str = "small") -> float:
@@ -135,13 +136,16 @@ def _plot_one(row: dict, config: PlotConfig, out_path: Path) -> None:
     for direction, metric in metrics.items():
         if metric is None:
             continue
+        label_voltage = Decimal(str(metric.value_float)).quantize(
+            Decimal("0.01"), rounding=ROUND_CEILING
+        )
         ax.axvline(
             metric.value_float,
             color=colors[direction],
             ls="--",
             lw=CNP_LINEWIDTH,
             alpha=0.9,
-            label=f"CNP {direction}: {metric.value_float:.3f} V",
+            label=f"CNP {direction}: {label_voltage:.2f} V",
         )
 
     ax.set_xlabel(r"$V_g\ (\mathrm{V})$")

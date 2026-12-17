@@ -833,7 +833,7 @@ def main() -> None:
         filename="Alisson67_75may14_corrected_overlay_holes_365nm_1x2",
     )
     build_overlay_figure(
-        config,
+        config.model_copy(update={"light_window_alpha": 0.25}),
         histories,
         filename="Alisson67_75may14_corrected_overlay_holes_365nm_1x2_irradiance",
         power_mode="irradiance",

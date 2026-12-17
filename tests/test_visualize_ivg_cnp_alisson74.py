@@ -36,8 +36,8 @@ def test_cnp_legend_font_and_voltage_labels(monkeypatch, tmp_path):
             "CNP backward: 1.39 V",
             "CNP average: 0.47 V",
         ]
-        previous_size = plt.rcParams["font.size"] * font_scalings["small"] + 4.0
-        assert all(label.get_fontsize() == previous_size + 2.0 for label in labels)
+        expected_size = plt.rcParams["font.size"] * font_scalings["small"] + 8.0
+        assert all(label.get_fontsize() == expected_size for label in labels)
         assert [line.get_xdata()[0] for line in ax.lines[1:]] == list(voltages.values())
 
     monkeypatch.setattr(plt, "savefig", check_figure)

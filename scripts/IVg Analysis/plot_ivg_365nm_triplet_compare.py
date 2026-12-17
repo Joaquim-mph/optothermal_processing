@@ -877,20 +877,21 @@ def plot_74_72_triplet_photocurrent_wavelength_2x3(
 
 
 def _annotate_panel_letters(
-    axes, letters: list[str], x: float | list[float] = -0.13
+    axes, letters: list[str], x: float | list[float] = -0.13, *, y: float = 1.0
 ) -> None:
     """Stamp bold 'a', 'b', ... outside each axes, above the y-axis label.
 
     `x` is the axes-fraction offset of the letter; pass a list to shift
     individual panels (e.g. a panel whose y tick labels are still shown needs
     more clearance than one where they were dropped).
+    `y` is the vertical position in axes coordinates, where 1 is the top edge.
     """
     flat = np.asarray(axes).ravel()
     xs = [x] * len(flat) if isinstance(x, (int, float)) else list(x)
     for ax, letter, x_off in zip(flat, letters, xs):
         ax.text(
             x_off,
-            1.0,
+            y,
             f"{letter}",
             transform=ax.transAxes,
             ha="left",
@@ -993,13 +994,14 @@ def plot_74_72_on_off_wavelength_2x2(
             axes[1, col], chip, wl_date, wl_triplets, show_legend=True, linewidth=5.7
         )
 
-    # Share y across the bottom (photocurrent) row: common limits, and drop the
-    # right panel's redundant y tick labels + label.
+    axes[0, 1].set_ylabel("")
+
+    # Use one photocurrent axis title and the same scale across the bottom row.
     y_lo = min(axes[1, 0].get_ylim()[0], axes[1, 1].get_ylim()[0])
     y_hi = max(axes[1, 0].get_ylim()[1], axes[1, 1].get_ylim()[1])
     axes[1, 0].set_ylim(y_lo, y_hi)
     axes[1, 1].set_ylim(y_lo, y_hi)
-    axes[1, 1].tick_params(labelleft=False)
+    axes[1, 1].tick_params(axis="y", labelleft=True)
     axes[1, 1].set_ylabel("")
 
     # Bottom-row y ticks every 5 µA.
@@ -1484,10 +1486,10 @@ def plot_74_72_photocurrent_gm_1x2_square(
     y_hi = max(axes[0].get_ylim()[1], axes[1].get_ylim()[1])
     for ax in axes:
         ax.set_ylim(y_lo, y_hi)
-    axes[1].tick_params(labelleft=False)
+    axes[1].tick_params(axis="y", labelleft=True)
     axes[1].set_ylabel("")
 
-    _annotate_panel_letters(axes, ["a", "b"], x=[-0.20, -0.07])
+    _annotate_panel_letters(axes, ["a", "b"], x=[-0.20, -0.07], y=1.025)
     fig.tight_layout(w_pad=0.9)
 
     filename = f"Compare_IVg_photocurrent_gm_norm_1x2_sq_7274_{WAVELENGTH_NM}nm"

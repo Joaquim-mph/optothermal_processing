@@ -63,8 +63,8 @@ FIT_LINEWIDTH = 3.0
 # 2 pt on top of that for this figure, to match the enlarged markers.
 LEGEND_FONTSIZE = 34.0
 PANEL_LETTER_FONTSIZE = 56.0
-# Panel letter x position, in axes fractions. Panel a is pushed further out than
-# panel b because only it carries the y tick labels and the y-axis label.
+# Panel letter x position, in axes fractions. Panel a is pushed further out
+# to clear the y-axis title.
 PANEL_LETTER_X = {"a": -0.20, "b": -0.13}
 
 
@@ -269,6 +269,9 @@ def build_figure(
 
     if quantity == "responsivity":
         axes[0].set_ylabel(r"$R$ (A/W)")
+        axes[1].tick_params(axis="y", labelleft=True)
+        if y_exponent is not None:
+            annotate_exponent(axes[1], y_exponent)
     else:
         axes[0].set_ylabel(r"$|\Delta i_{\mathrm{corr}}|$ ($\mu$A)")
 

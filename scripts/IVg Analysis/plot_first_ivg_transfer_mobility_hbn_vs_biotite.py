@@ -340,14 +340,15 @@ def _save(fig, config: PlotConfig, filename: str) -> None:
     print(f"saved {out}")
 
 
-def _share_y(ax_left, ax_right) -> None:
-    """Unify y-limits and hide the right panel's y-axis labels."""
+def _share_y(ax_left, ax_right, *, show_right_y_labels: bool = False) -> None:
+    """Unify y-limits and optionally keep the right panel's title and tick labels."""
     y0 = min(ax_left.get_ylim()[0], ax_right.get_ylim()[0])
     y1 = max(ax_left.get_ylim()[1], ax_right.get_ylim()[1])
     ax_left.set_ylim(y0, y1)
     ax_right.set_ylim(y0, y1)
-    ax_right.set_ylabel("")
-    ax_right.tick_params(labelleft=False)
+    if not show_right_y_labels:
+        ax_right.set_ylabel("")
+    ax_right.tick_params(axis="y", labelleft=show_right_y_labels)
 
 
 def plot_transfer_mobility_2x2(
@@ -402,7 +403,7 @@ def plot_mobility_1x2_square(
     draw_mobility_panel(axes[0], left, box_aspect=1.0)
     draw_mobility_panel(axes[1], right, box_aspect=1.0)
 
-    _share_y(axes[0], axes[1])
+    _share_y(axes[0], axes[1], show_right_y_labels=True)
 
     _annotate_panel_letters(axes, ["a", "b"])
     fig.tight_layout()

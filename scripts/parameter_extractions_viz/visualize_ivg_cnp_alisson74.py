@@ -35,9 +35,9 @@ CHIP = 74
 HISTORY = Path(f"data/03_derived/chip_histories_enriched/Alisson{CHIP}_history.parquet")
 OUTDIR = Path(f"figs/Encap{CHIP}/IVg/CNP_overlay")
 
-# Legend font: 6 pt larger than the "small" relative size, resolved against the
+# Legend font: 8 pt larger than the "small" relative size, resolved against the
 # active theme's base font size so it stays correct regardless of theme.
-LEGEND_FONTSIZE_BUMP = 6.0
+LEGEND_FONTSIZE_BUMP = 8.0
 
 
 def _legend_fontsize(relative: str = "small") -> float:
